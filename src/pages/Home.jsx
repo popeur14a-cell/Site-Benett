@@ -151,7 +151,7 @@ export default function Home() {
 
       <main>
         <section className="hero">
-          <h1 className="sr-only">François Benett — Artiste peintre contemporain</h1>
+          <h1 className="sr-only">{en ? "François Benett — Contemporary painter" : "François Benett — Artiste peintre contemporain"}</h1>
           <Link
             to={getLocalizedPath("/collections", en)}
             className="hero-artwork-link"

@@ -37,6 +37,16 @@ npm.cmd run audit:assets
 npm.cmd run check
 ```
 
+Sur le Mac de travail, l’environnement Codex ne fournissait pas npm et son Node intégré refusait le module Rolldown non signé. Node v24.22.3 et npm v11.19.1 ont été installés uniquement dans `~/Library/Developer/francois-benett-node-v24.22.3`, après vérification du SHA-256 de l’archive officielle. Pour les commandes du projet dans un terminal zsh, activer ce runtime dans le terminal courant :
+
+```sh
+export PATH="$HOME/Library/Developer/francois-benett-node-v24.22.3/bin:$PATH"
+npm run check
+npm run test:contact
+```
+
+Cette installation est locale à l’utilisateur ; aucune dépendance du projet n’a été réinstallée ou mise à jour.
+
 Le serveur local utilise généralement `http://localhost:5173/`, mais Vite peut choisir 5174, 5175, etc. si le port est déjà occupé. Ce changement est normal.
 
 ## Structure importante
@@ -122,6 +132,10 @@ L'indexation sert à permettre à une page d'apparaître dans les résultats Goo
 
 ## Dernier état connu
 
+- Le 22 novembre 2026, les liens du nom François Benett dans la phrase d’appel à l’action conservent leur typographie et leur rendu de texte courant ; seul le bouton voisin garde un encadrement, et le lien se distingue au survol et au focus clavier. Les rayons de cartes, commandes et fenêtres utilisent désormais des variables communes, avec la forme squircle activée uniquement dans les navigateurs qui la prennent en charge. Les préférences de mouvement réduit neutralisent les animations et défilements fluides.
+- La page Parcours corrige la formulation « diplômé National des Beaux-Arts » en « diplômé des Beaux-Arts » et harmonise sa version anglaise. Les attributions muséales restent à confirmer par l’artiste. Le profil public Singulart de François Benett cite « Musée des Arts – Cholet » et « Musée Tessé » parmi les collections permanentes, mais pas Angers ; ce profil n’est pas une preuve fournie par les musées eux-mêmes. Les catalogues officiels consultables n’ont pas permis de confirmer les trois notices. « Les Musées d’Angers » regroupe plusieurs établissements, donc le nom actuel ne précise pas lequel. L’absence d’une notice en ligne ne prouve pas l’absence d’une œuvre dans une collection.
+- Les contrôles de cette passe restent locaux. Aucun commit, push ou déploiement n’a été effectué.
+- Le titre H1 masqué de la page d’accueil est traduit en anglais comme le titre visible et les métadonnées, ce qui évite une annonce d’écran lecteur français sur la page anglaise.
 - Le 22 novembre 2026, le formulaire affiche un champ de sujet personnalisé pour « Autre sujet… ». L’objet, limité et nettoyé côté serveur, apparaît dans l’objet technique et dans la fiche reçue par le propriétaire et son BCC. Les catégories habituelles et la confirmation visiteur restent distinctes ; aucun score ni avertissement interne n’est transmis au visiteur.
 - Le message propriétaire dispose d’une fiche HTML à tableaux et styles en ligne, avec une version texte brut, les détails organisés, les paragraphes conservés et les contenus visiteurs échappés. Les liens de fiches ne sont rendus cliquables que s’ils pointent vers le domaine officiel.
 - Le score anti-spam est une heuristique explicable (honeypot, rapidité, répétition par IP, sollicitation SEO, liens raccourcis/multiples, répétitions et quelques incohérences de contexte), plafonnée entre 0 et 100. Un lien isolé, la langue anglaise, les fautes et les messages courts ne reçoivent pas de points à eux seuls. Le score n’est jamais un motif de rejet : même le honeypot rempli est transmis avec une alerte à 100 %. L’analyse défaillante est signalée « Analyse indisponible » et l’envoi continue.

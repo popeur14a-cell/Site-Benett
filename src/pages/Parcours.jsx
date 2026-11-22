@@ -238,7 +238,7 @@ export default function Parcours() {
         <section className="parcours-introduction" aria-labelledby="presentation-artiste">
           <div className="parcours-text">
             <h2 id="presentation-artiste">{en ? "A painting of light, poetry and emotion" : "Une peinture de lumière, de poésie et d’émotion"}</h2>
-            <p><ArtistLinkedText>{en ? "François Benett lives and works in the Nantes region. A graduate of the National School of Fine Arts, he has spent several decades developing a personal artistic world built around light, poetry and emotion." : "François Benett vit et travaille dans la région nantaise. Diplômé National des Beaux-Arts, il développe depuis plusieurs décennies un univers artistique personnel, construit autour de la lumière, de la poésie et de l’émotion."}</ArtistLinkedText></p>
+            <p><ArtistLinkedText>{en ? "François Benett lives and works in the Nantes region. A graduate of the École des Beaux-Arts, he has spent several decades developing a personal artistic world built around light, poetry and emotion." : "François Benett vit et travaille dans la région nantaise. Diplômé des Beaux-Arts, il développe depuis plusieurs décennies un univers artistique personnel, construit autour de la lumière, de la poésie et de l’émotion."}</ArtistLinkedText></p>
             <p>{en ? "His work belongs to contemporary figurative painting, where figures, landscapes and scenes of everyday life become spaces of expression and sensitivity." : "Son œuvre s’inscrit dans une peinture figurative contemporaine où les personnages, les paysages et les scènes de vie deviennent des espaces d’expression et de sensibilité."}</p>
             <p><ArtistLinkedText>{en ? "Through his paintings, François Benett invites viewers to travel between reality and imagination. His work reflects a constant exploration of colour, material and atmosphere." : "À travers ses tableaux, François Benett invite le spectateur à voyager entre réalité et imaginaire. Son travail est marqué par une recherche constante autour de la couleur, de la matière et des atmosphères."}</ArtistLinkedText></p>
             <p>{en ? "Over the years, he has developed a distinctive style that makes his works recognisable even without seeing his signature." : "Au fil des années, il a construit un style qui lui est propre, permettant de reconnaître ses œuvres sans même voir sa signature."}</p>
@@ -253,7 +253,7 @@ export default function Parcours() {
         <section className="parcours-section parcours-formation" aria-labelledby="formation-reconnaissance">
           <div>
             <h2 id="formation-reconnaissance">{en ? "Education and recognition" : "Formation et reconnaissance"}</h2>
-            <p><ArtistLinkedText>{en ? "François Benett is a graduate of the National School of Fine Arts. His career includes numerous solo exhibitions, invitations as guest of honour and representation in several French galleries. His work has been presented to collectors in France and abroad." : "François Benett est diplômé National des Beaux-Arts. Son parcours artistique est marqué par de nombreuses expositions personnelles, des invitations d’honneur et une présence dans plusieurs galeries françaises. Son travail a été présenté auprès de collectionneurs en France et à l’étranger."}</ArtistLinkedText></p>
+            <p><ArtistLinkedText>{en ? "A graduate of the École des Beaux-Arts, François Benett has held numerous solo exhibitions and been invited as guest of honour at art events. His work has been presented in French galleries and to collectors in France and abroad." : "Diplômé des Beaux-Arts, François Benett a présenté son travail dans de nombreuses expositions personnelles et a été invité d’honneur dans plusieurs salons artistiques. Ses œuvres ont également été présentées dans des galeries françaises et auprès de collectionneurs en France et à l’étranger."}</ArtistLinkedText></p>
           </div>
           <figure className="parcours-portrait parcours-portrait-studio">
             <img src="/images/portraits/portrait-2.jpg" alt={en ? "François Benett painting in his studio" : "François Benett dans son atelier"} loading="lazy" decoding="async" width="500" height="700" />
@@ -311,7 +311,7 @@ export default function Parcours() {
           </button>
         </section>
 
-        <section className="parcours-section parcours-two-columns" aria-label="Collections et bibliographie">
+        <section className="parcours-section parcours-two-columns" aria-label={en ? "Collections and bibliography" : "Collections et bibliographie"}>
           <div>
             <h2>{en ? "Private collections and museums" : "Collections particulières et musées"}</h2>
             <p><ArtistLinkedText>{en ? "François Benett’s works are held in private collections in France, Germany, Belgium, Italy, the United States and Japan." : "Les œuvres de François Benett sont présentes dans des collections particulières en France, en Allemagne, en Belgique, en Italie, aux États-Unis et au Japon."}</ArtistLinkedText></p>

@@ -76,7 +76,7 @@
   font: 500 10px/1 "Inter", sans-serif;
   letter-spacing: 0.08em;
   border: 1px solid rgba(70, 58, 47, 0.13);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.38);
   cursor: pointer;
   transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
@@ -96,7 +96,7 @@
   color: #657b69;
   font-size: 9px;
   text-align: center;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(101, 123, 105, 0.1);
 }
 
@@ -358,7 +358,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #d9d3c9;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   box-shadow: 0 28px 75px rgba(0, 0, 0, 0.38);
 }
 
