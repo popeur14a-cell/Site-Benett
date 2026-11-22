@@ -725,6 +725,7 @@
 
 .parcours-collections-cta {
   max-width: 1120px;
+  min-width: 0;
   margin: 85px auto 0;
   padding: 42px;
   display: flex;
@@ -733,21 +734,38 @@
   gap: 30px;
   color: #493d34;
   background: #e9e1d7;
+  border-radius: clamp(16px, 1.5vw, 22px);
 }
 
 .parcours-collections-cta p {
+  min-width: 0;
   margin: 0;
   font: 400 clamp(24px, 3vw, 38px)/1.15 "Cormorant Garamond", serif;
+  overflow-wrap: break-word;
 }
 
 .parcours-collections-cta a {
-  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  padding: 12px 16px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .1em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
+  border: 1px solid rgba(73, 61, 52, .28);
+  border-radius: 999px;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.parcours-collections-cta a:hover,
+.parcours-collections-cta a:focus-visible {
+  color: #334b3b;
+  border-color: rgba(73, 93, 75, .5);
+  background: rgba(255, 255, 255, .35);
 }
 
 .contact-field-error {
@@ -963,6 +981,11 @@
     padding: 30px 24px;
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .parcours-collections-cta a {
+    align-self: flex-start;
+    line-height: 1.5;
   }
 
   .carousel-artwork-card {

@@ -264,6 +264,19 @@
   gap: 10px;
 }
 
+.contact-custom-subject {
+  animation: contact-field-enter 180ms ease-out both;
+}
+
+@keyframes contact-field-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-custom-subject { animation: none; }
+}
+
 .contact-field label {
   font-size: 13px;
   font-weight: 700;

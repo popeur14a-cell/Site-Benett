@@ -13,6 +13,7 @@ import { ArtistLinkedText } from "../components/ArtistName";
 import FullscreenToggle from "../components/FullscreenToggle";
 import ResponsiveImage from "../components/ResponsiveImage";
 import { getLocalizedPath } from "../utils/localizedPath";
+import useDialogAccessibility from "../hooks/useDialogAccessibility";
 
 const selection = [
   ["venise", "Miroir"],
@@ -47,22 +48,8 @@ export default function Home() {
   const closeButtonRef = useRef(null);
   const lightboxRef = useRef(null);
 
-  useEffect(() => {
-    if (!openedArtwork) return undefined;
-
-    const closeWithKeyboard = (event) => {
-      if (event.key === "Escape") setOpenedArtwork(null);
-    };
-
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", closeWithKeyboard);
-    window.requestAnimationFrame(() => closeButtonRef.current?.focus());
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", closeWithKeyboard);
-    };
-  }, [openedArtwork]);
+  const closeViewer = () => setOpenedArtwork(null);
+  useDialogAccessibility(Boolean(openedArtwork), lightboxRef, closeButtonRef, closeViewer);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 760px)");

@@ -95,9 +95,18 @@ L'indexation sert à permettre à une page d'apparaître dans les résultats Goo
 
 - Le déploiement de production suit la branche `main` du dépôt GitHub.
 - Un envoi sur `main` peut déclencher automatiquement une nouvelle publication.
-- Variables attendues dans Vercel, sans stocker leurs valeurs ici : `RESEND_API_KEY`, `RESEND_EMAIL_DOMAIN`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`.
+- Variables attendues dans Vercel, sans stocker leurs valeurs ici : `RESEND_API_KEY`, `RESEND_EMAIL_DOMAIN`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `CONTACT_BCC_EMAIL`.
 - Le domaine d'envoi Resend a été vérifié.
 - Ne jamais afficher, copier dans le dépôt ou communiquer les valeurs des variables sensibles.
+
+### Destinataires du formulaire et suivi des réponses
+
+- `CONTACT_TO_EMAIL` demeure l'unique destinataire visible du message envoyé par le formulaire.
+- `CONTACT_BCC_EMAIL` est facultatif. Quand il est défini, Resend envoie une copie cachée de la demande à cette adresse. S'il est vide ou absent, le fonctionnement antérieur reste inchangé. Le champ `bcc` fait partie de l'API [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email).
+- La confirmation envoyée au visiteur n'est pas copiée à l'adresse BCC.
+- La copie cachée d'une demande n'est pas propagée automatiquement aux réponses faites ensuite depuis la boîte principale. Le formulaire définit `reply_to` sur l'adresse du visiteur ; « Répondre » lui adresse donc la réponse. Un en-tête BCC du message initial ne s'applique pas aux nouveaux messages de réponse.
+- Solution la plus fiable pour suivre aussi les réponses : configurer une règle d'envoi côté serveur chez le fournisseur de la boîte principale, limitée à cette boîte et ajoutant l'adresse de suivi en BCC. Pour une organisation Microsoft 365 avec Exchange Online, une [règle de flux de courrier](https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rules) peut appliquer l'action [Ajouter des destinataires au champ Bcc](https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions). Cette règle est appliquée par le service, quel que soit l'appareil utilisé, mais nécessite les droits d'administration Exchange. Une règle automatique dans Outlook classique est une solution côté client : elle dépend de l'application et de l'ordinateur où elle est configurée et ne constitue pas une copie cachée fiable sur tous les appareils ; la documentation Microsoft précise aussi qu'elle ajoute les destinataires en Cc, visibles par les autres destinataires ([règle automatique Outlook](https://support.microsoft.com/en-us/outlook/automatically-cc-carbon-copy-someone-on-every-email-you-send)). Pour une boîte personnelle Hotmail/Outlook.com sans règle serveur administrable, centraliser les réponses dans une boîte d'équipe ou un outil de support qui ajoute le BCC à l'envoi est préférable ; sinon, ajouter la copie manuellement à chaque réponse.
+- Aucune règle de boîte mail n'est configurée par le code du site. Il faut aussi déclarer `CONTACT_BCC_EMAIL` dans les environnements Vercel concernés pour obtenir la copie cachée en production.
 
 ## Audit qualité du 17 août 2026
 
@@ -112,6 +121,17 @@ L'indexation sert à permettre à une page d'apparaître dans les résultats Goo
 - Le contrôle Chrome reste bloqué tant que le plugin Browser/Chrome n'a pas été réinstallé depuis l'interface Codex. Après reconnexion, demander l'indexation de quatre pages prioritaires : accueil, Collections, Parcours et collection Venise, en remplaçant toute page déjà indexée par une autre collection importante.
 
 ## Dernier état connu
+
+- Le 22 novembre 2026, le formulaire affiche un champ de sujet personnalisé pour « Autre sujet… ». L’objet, limité et nettoyé côté serveur, apparaît dans l’objet technique et dans la fiche reçue par le propriétaire et son BCC. Les catégories habituelles et la confirmation visiteur restent distinctes ; aucun score ni avertissement interne n’est transmis au visiteur.
+- Le message propriétaire dispose d’une fiche HTML à tableaux et styles en ligne, avec une version texte brut, les détails organisés, les paragraphes conservés et les contenus visiteurs échappés. Les liens de fiches ne sont rendus cliquables que s’ils pointent vers le domaine officiel.
+- Le score anti-spam est une heuristique explicable (honeypot, rapidité, répétition par IP, sollicitation SEO, liens raccourcis/multiples, répétitions et quelques incohérences de contexte), plafonnée entre 0 et 100. Un lien isolé, la langue anglaise, les fautes et les messages courts ne reçoivent pas de points à eux seuls. Le score n’est jamais un motif de rejet : même le honeypot rempli est transmis avec une alerte à 100 %. L’analyse défaillante est signalée « Analyse indisponible » et l’envoi continue.
+- Les contrôles anti-spam incluent le honeypot, la preuve de travail SHA-256, les validations serveur et une alerte de score pour les délais courts. La limite distincte de cinq demandes par quinze minutes utilise une mémoire par instance serverless : elle reste locale à chaque instance et n'offre pas une limite globale garantie. Aucun stockage payant ni service de limitation externe n'est ajouté.
+- `npm run test:contact` intercepte tous les appels d’e-mail et utilise uniquement des adresses et une clé fictives ; aucun courriel n’est envoyé.
+- Le 22 novembre 2026, les dépendances de développement vulnérables dans le verrouillage ont été mises à jour dans les plages de versions majeures déjà autorisées. `npm audit` et `npm audit --omit=dev` indiquent zéro vulnérabilité connue ; les dépendances directes de production n'ont pas été remplacées.
+- Après ces changements, `npm run check`, `npm run test:contact`, le contrôle du diff, le sitemap et l'audit des 94 œuvres / 507 images ont réussi. Aucun e-mail réel n'a été envoyé pendant ces contrôles.
+- Les encadrés d’appel à l’action et de chronologie ont des coins arrondis et des zones de texte adaptatives ; sur le carrousel, chaque flèche apparaît séparément au survol de son propre côté et reste visible au focus clavier.
+
+- Le 22 novembre 2026, le message de demande envoyé par le formulaire accepte le destinataire BCC facultatif `CONTACT_BCC_EMAIL`, sans changer le destinataire visible ni la confirmation au visiteur. `.env.example`, le README et ce dossier de reprise décrivent la configuration et les limites du suivi des réponses. Ces changements sont locaux et ne sont pas publiés.
 
 - Production publiée le 17 août 2026 depuis la branche `main`, avec le dossier de reprise, les redirections historiques et les optimisations de qualité.
 - Déploiement Vercel vérifié `READY`, sans erreur d'exécution observée après publication.

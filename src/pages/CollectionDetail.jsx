@@ -21,6 +21,7 @@ import {
   prepareArtworkTransition,
 } from "../utils/viewTransitions";
 import { getLocalizedPath } from "../utils/localizedPath";
+import useDialogAccessibility from "../hooks/useDialogAccessibility";
 
 function getPanelName(index, en) {
   if (en) return index === 0 ? "Left panel" : "Right panel";
@@ -57,6 +58,11 @@ export default function CollectionDetail() {
     ? allArtworks.filter((artwork) => !artwork.collectionParticuliere)
     : allArtworks;
   const count = artworks.length;
+  const closeViewer = () => {
+    setOpenedIndex(null);
+    setViewerMode("artwork");
+  };
+  useDialogAccessibility(openedIndex !== null, lightboxRef, closeButtonRef, closeViewer);
   const collectionName = en ? meta?.en || collection?.nom : collection?.nom;
   const activeArtwork = openedIndex === null ? null : artworks[openedIndex];
   const collectionIds = COLLECTION_ORDER;
@@ -76,23 +82,14 @@ export default function CollectionDetail() {
     if (openedIndex === null) return undefined;
 
     const handleKeyboard = (event) => {
-      if (event.key === "Escape") {
-        setOpenedIndex(null);
-        setViewerMode("artwork");
-      } else if (event.key === "ArrowRight" && count > 1) {
+      if (event.key === "ArrowRight" && count > 1) {
         setOpenedIndex((current) => (current + 1) % count);
       } else if (event.key === "ArrowLeft" && count > 1) {
         setOpenedIndex((current) => (current - 1 + count) % count);
       }
     };
-
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyboard);
-    window.requestAnimationFrame(() => closeButtonRef.current?.focus());
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyboard);
-    };
+    return () => window.removeEventListener("keydown", handleKeyboard);
   }, [openedIndex, count]);
 
   if (!collection) {
@@ -156,11 +153,6 @@ export default function CollectionDetail() {
   const openViewer = (index, mode = "artwork") => {
     setViewerMode(mode);
     setOpenedIndex(index);
-  };
-
-  const closeViewer = () => {
-    setOpenedIndex(null);
-    setViewerMode("artwork");
   };
 
   return (

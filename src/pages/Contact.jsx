@@ -51,11 +51,13 @@ export default function Contact() {
     nom: "",
     email: "",
     sujet: "",
+    sujetPersonnalise: "",
     message: initialMessage,
     siteWeb: "",
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
+  const [submitError, setSubmitError] = useState("");
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -76,6 +78,15 @@ export default function Contact() {
     if (!form.sujet) {
       nextErrors.sujet = en ? "You have not selected a subject." : "Vous n’avez pas choisi de sujet.";
     }
+    if (form.sujet === "other" && !form.sujetPersonnalise.trim()) {
+      nextErrors.sujetPersonnalise = en
+        ? "Enter the subject of your enquiry."
+        : "Indiquez l’objet de votre demande.";
+    } else if (form.sujet === "other" && form.sujetPersonnalise.trim().length > 120) {
+      nextErrors.sujetPersonnalise = en
+        ? "The subject must be 120 characters or fewer."
+        : "L’objet doit contenir 120 caractères ou moins.";
+    }
     const messageWordCount = form.message.trim().split(/\s+/).filter(Boolean).length;
     if (!form.message.trim()) {
       nextErrors.message = en ? "You have not entered a message." : "Vous n’avez pas renseigné de message.";
@@ -91,6 +102,7 @@ export default function Contact() {
     if (status === "sending" || !validate()) return;
 
     setStatus("sending");
+    setSubmitError("");
     try {
       const requestId =
         window.crypto?.randomUUID?.() ||
@@ -112,13 +124,17 @@ export default function Contact() {
           proofNonce,
         }),
       });
-      if (!response.ok) throw new Error("send-failed");
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.error || "send-failed");
+      }
 
       setStatus("success");
-      setForm({ nom: "", email: "", sujet: "", message: "", siteWeb: "" });
+      setForm({ nom: "", email: "", sujet: "", sujetPersonnalise: "", message: "", siteWeb: "" });
       startedAt.current = Date.now();
-    } catch {
+    } catch (error) {
       setStatus("error");
+      setSubmitError(error instanceof Error && error.message !== "send-failed" ? error.message : "");
     }
   };
 
@@ -189,10 +205,31 @@ export default function Contact() {
                 <option value="artwork">{en ? "Enquiry about an artwork" : "Demande concernant une œuvre"}</option>
                 <option value="exhibition">{en ? "Exhibition proposal" : "Proposition d’exposition"}</option>
                 <option value="project">{en ? "Artistic project" : "Projet artistique"}</option>
-                <option value="other">{en ? "Other enquiry" : "Autre demande"}</option>
+                <option value="other">{en ? "Other subject…" : "Autre sujet…"}</option>
               </select>
               {errors.sujet && <span className="contact-field-error" id="contact-sujet-error">{errors.sujet}</span>}
             </div>
+
+            {form.sujet === "other" && (
+              <div className="contact-field contact-custom-subject" key="custom-subject">
+                <label htmlFor="contact-sujet-personnalise">
+                  {en ? "What is the subject of your enquiry?" : "Quel est l'objet de votre demande ?"}
+                </label>
+                <input
+                  id="contact-sujet-personnalise"
+                  name="sujetPersonnalise"
+                  type="text"
+                  maxLength="120"
+                  required
+                  value={form.sujetPersonnalise}
+                  onChange={updateField}
+                  placeholder={en ? "Enter your subject…" : "Saisissez votre sujet…"}
+                  aria-invalid={Boolean(errors.sujetPersonnalise)}
+                  aria-describedby={errors.sujetPersonnalise ? "contact-sujet-personnalise-error" : undefined}
+                />
+                {errors.sujetPersonnalise && <span className="contact-field-error" id="contact-sujet-personnalise-error">{errors.sujetPersonnalise}</span>}
+              </div>
+            )}
 
             <div className="contact-field">
               <label htmlFor="contact-message">Message</label>
@@ -226,9 +263,9 @@ export default function Contact() {
               )}
               {status === "error" && (
                 <p className="contact-error">
-                  {en
+                  {submitError || (en
                     ? "The message could not be sent. Your information has been kept; please try again."
-                    : "Le message n’a pas pu être envoyé. Vos informations sont conservées ; réessayez."}
+                    : "Le message n’a pas pu être envoyé. Vos informations sont conservées ; réessayez.")}
                 </p>
               )}
             </div>

@@ -1038,6 +1038,11 @@ h3 {
 }
 
 .slider-container:hover .slider-arrow {
+  opacity: 0;
+}
+
+.slider-container .slider-arrow:hover,
+.slider-container .slider-arrow:focus-visible {
   opacity: 1;
 }
 
@@ -1564,24 +1569,25 @@ h3 {
   position: relative;
   z-index: 1;
   margin: 34px 0 0 auto;
-  padding: 10px 0;
+  min-height: 44px;
+  padding: 10px 16px;
   max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 11px;
+  gap: 10px;
   color: #5f554c;
-  border: 0;
-  border-bottom: 1px solid rgba(70, 59, 51, 0.28);
+  border: 1px solid rgba(70, 59, 51, 0.28);
   background: transparent;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: right;
   white-space: normal;
   cursor: pointer;
   transition: color 180ms ease, border-color 180ms ease;
+  overflow-wrap: anywhere;
 }
 
 .parcours-expositions-toggle .icon {

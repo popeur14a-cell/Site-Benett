@@ -9,6 +9,7 @@
     "build": "vite build && node scripts/generate-static-meta.mjs",
     "lint": "eslint .",
     "audit:assets": "node scripts/audit-assets.mjs",
+    "test:contact": "node --test scripts/contact.test.mjs",
     "check": "npm run lint && npm run build && npm run audit:assets",
     "preview": "vite preview"
   },

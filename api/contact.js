@@ -1,16 +1,30 @@
 import { createHash } from "node:crypto";
+import { buildOwnerEmail } from "./contactEmail.js";
+import { safeAnalyzeSpam } from "./contactSpam.js";
 
 const SUBJECTS = {
   artwork: "Demande concernant une œuvre",
   exhibition: "Proposition d’exposition",
   project: "Projet artistique",
-  other: "Autre demande",
+  other: "Autre sujet",
 };
+
+const MAX_CUSTOM_SUBJECT_LENGTH = 120;
+const MAX_MESSAGE_LENGTH = 5000;
 
 const rateLimits = new Map();
 
-function clean(value, maxLength) {
-  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+function clean(value, maxLength, preserveLineBreaks = false) {
+  return typeof value === "string"
+    ? [...value]
+      .filter((character) => {
+        const code = character.charCodeAt(0);
+        return (code > 31 && code !== 127) || (preserveLineBreaks && code === 10);
+      })
+      .join("")
+      .trim()
+      .slice(0, maxLength)
+    : "";
 }
 
 function escapeHtml(value) {
@@ -22,7 +36,7 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function isRateLimited(request) {
+function recordRequest(request) {
   const ip = clean(
     request.headers["x-forwarded-for"]?.split(",")[0] ||
       request.headers["x-real-ip"] ||
@@ -31,16 +45,16 @@ function isRateLimited(request) {
   );
   const now = Date.now();
   const recent = (rateLimits.get(ip) || []).filter((time) => now - time < 15 * 60 * 1000);
-  if (recent.length >= 5) return true;
+  if (recent.length >= 5) return { limited: true, previousAttempts: recent.length };
+  rateLimits.delete(ip);
   rateLimits.set(ip, [...recent, now]);
   if (rateLimits.size > 1000) {
     for (const [storedIp, attempts] of rateLimits) {
-      if (!attempts.some((time) => now - time < 15 * 60 * 1000)) {
-        rateLimits.delete(storedIp);
-      }
+      if (!attempts.some((time) => now - time < 15 * 60 * 1000)) rateLimits.delete(storedIp);
+      if (rateLimits.size <= 1000) break;
     }
   }
-  return false;
+  return { limited: false, previousAttempts: recent.length };
 }
 
 function hasValidOrigin(request) {
@@ -86,7 +100,8 @@ async function sendEmail(apiKey, payload, idempotencyKey) {
   });
 }
 
-export default async function handler(request, response) {
+export function createContactHandler({ analyzeSpam = safeAnalyzeSpam } = {}) {
+  return async function contactHandler(request, response) {
   response.setHeader("Cache-Control", "no-store, max-age=0");
   response.setHeader("X-Robots-Tag", "noindex, nofollow");
 
@@ -108,10 +123,15 @@ export default async function handler(request, response) {
     return response.status(503).json({ error: "Service e-mail non configuré." });
   }
 
-  const nom = clean(request.body?.nom, 100);
-  const email = clean(request.body?.email, 200).toLowerCase();
+  const rawName = request.body?.nom;
+  const rawEmail = request.body?.email;
+  const nom = clean(rawName, 100);
+  const email = clean(rawEmail, 200).toLowerCase();
   const subjectCode = clean(request.body?.sujet, 30);
-  const message = clean(request.body?.message, 5000);
+  const rawMessage = request.body?.message;
+  const message = clean(rawMessage, MAX_MESSAGE_LENGTH, true).replace(/\r\n?/g, "\n");
+  const customSubjectInput = request.body?.sujetPersonnalise;
+  const customSubject = clean(customSubjectInput, MAX_CUSTOM_SUBJECT_LENGTH);
   const website = clean(request.body?.siteWeb, 200);
   const artwork = clean(request.body?.artwork, 200);
   const groupedWorks = clean(request.body?.groupedWorks, 1000);
@@ -125,26 +145,42 @@ export default async function handler(request, response) {
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const messageWordCount = message.split(/\s+/).filter(Boolean).length;
 
-  if (website) return response.status(200).json({ success: true });
   const elapsed = Date.now() - startedAt;
-  if (!Number.isFinite(startedAt) || elapsed < 1500 || elapsed > 24 * 60 * 60 * 1000) {
-    return response.status(400).json({ error: "Envoi trop rapide." });
+  if (!Number.isFinite(startedAt) || elapsed < 0 || elapsed > 24 * 60 * 60 * 1000) {
+    return response.status(400).json({ error: "La durée de remplissage n’est pas valide. Rechargez le formulaire." });
   }
   if (!hasValidProof(startedAt, requestId, proofNonce)) {
     return response.status(400).json({ error: "Vérification antispam invalide." });
   }
-  if (!nom || !emailValid || messageWordCount < 5 || !SUBJECTS[subjectCode]) {
-    return response.status(400).json({ error: "Informations invalides." });
+  if (
+    typeof rawName !== "string" || rawName.length > 100 || !nom ||
+    typeof rawEmail !== "string" || rawEmail.length > 200 || !emailValid ||
+    !SUBJECTS[subjectCode]
+  ) {
+    return response.status(400).json({ error: "Vérifiez votre nom, votre adresse e-mail et le sujet choisi." });
   }
-  if (isRateLimited(request)) {
+  if (typeof rawMessage !== "string" || rawMessage.length > MAX_MESSAGE_LENGTH || messageWordCount < 5) {
+    return response.status(400).json({ error: "Le message doit contenir au moins cinq mots et ne pas dépasser 5 000 caractères." });
+  }
+  if (subjectCode === "other" && (!customSubject || customSubjectInput.length > MAX_CUSTOM_SUBJECT_LENGTH)) {
+    return response.status(400).json({ error: "Indiquez un objet de demande de 120 caractères maximum." });
+  }
+  if (subjectCode !== "other" && customSubjectInput) {
+    return response.status(400).json({ error: "Un objet personnalisé n’est accepté qu’avec le sujet « Autre sujet »." });
+  }
+  const rateLimit = recordRequest(request);
+  if (rateLimit.limited) {
     return response.status(429).json({ error: "Trop de demandes. Réessayez plus tard." });
   }
 
-  const subject = artwork
-    ? `Nouvelle demande concernant ${artwork} — benett-peintre.fr`
-    : groupedWorks
-      ? "Nouvelle demande concernant plusieurs œuvres — benett-peintre.fr"
-      : `[Site Benett] ${SUBJECTS[subjectCode]}`;
+  const spamAssessment = analyzeSpam({
+    honeypot: Boolean(website),
+    elapsedMs: elapsed,
+    previousAttempts: rateLimit.previousAttempts,
+    email,
+    message,
+    subjectCode,
+  });
   const sender =
     process.env.CONTACT_FROM_EMAIL ||
     (process.env.RESEND_EMAIL_DOMAIN
@@ -156,39 +192,42 @@ export default async function handler(request, response) {
     timeZone: "Europe/Paris",
   }).format(new Date());
 
-  const details = [
-    ["Nom", nom],
-    ["E-mail", email],
-    ["Œuvre", artwork || groupedWorks],
-    ["Dimensions", dimensions],
-    ["Collection", collection],
-    ["Lien direct", artworkUrl],
-    ["Langue du site", language.toUpperCase()],
-    ["Date", date],
-  ].filter(([, value]) => value);
-
-  const detailsHtml = details
-    .map(([label, value]) => `<p><strong>${escapeHtml(label)} :</strong> ${escapeHtml(value)}</p>`)
-    .join("");
-  const detailsText = details.map(([label, value]) => `${label} : ${value}`).join("\n");
   const key = requestId || `${Date.now()}-${email.replace(/[^a-z0-9]/g, "")}`;
+  const contactRecipient = process.env.CONTACT_TO_EMAIL || "benett.peintre@hotmail.fr";
+  const contactBccRecipient = clean(process.env.CONTACT_BCC_EMAIL, 320);
+  const ownerEmail = buildOwnerEmail({
+    nom,
+    email,
+    language,
+    date,
+    subjectCode,
+    customSubject,
+    artwork,
+    groupedWorks,
+    dimensions,
+    collection,
+    artworkUrl,
+    message,
+    spamAssessment,
+  });
 
   try {
     const ownerResponse = await sendEmail(
       process.env.RESEND_API_KEY,
       {
         from: sender,
-        to: [process.env.CONTACT_TO_EMAIL || "benett.peintre@hotmail.fr"],
+        to: [contactRecipient],
+        ...(contactBccRecipient ? { bcc: [contactBccRecipient] } : {}),
         reply_to: email,
-        subject,
-        text: `${detailsText}\n\nMessage :\n${message}`,
-        html: `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171512"><h1 style="font-size:22px">Nouvelle demande depuis le site</h1>${detailsHtml}<hr style="border:0;border-top:1px solid #ddd0c0;margin:24px 0"><p>${escapeHtml(message).replaceAll("\n", "<br>")}</p></div>`,
+        subject: ownerEmail.subject,
+        text: ownerEmail.text,
+        html: ownerEmail.html,
       },
       `benett-owner-${key}`
     );
 
     if (!ownerResponse.ok) {
-      console.error("Erreur Resend:", await ownerResponse.text());
+      console.error("Échec de l’envoi du message principal via Resend (HTTP %s).", ownerResponse.status);
       return response.status(502).json({ error: "Échec de l’envoi." });
     }
 
@@ -211,12 +250,15 @@ export default async function handler(request, response) {
       `benett-confirmation-${key}`
     );
     if (!confirmationResponse.ok) {
-      console.error("Erreur confirmation Resend:", await confirmationResponse.text());
+      console.error("Échec de l’envoi de la confirmation via Resend (HTTP %s).", confirmationResponse.status);
     }
 
     return response.status(200).json({ success: true });
   } catch (error) {
-    console.error("Erreur d’envoi:", error);
+    console.error("Erreur de transport du formulaire (%s).", error instanceof Error ? error.name : "inconnue");
     return response.status(500).json({ error: "Échec de l’envoi." });
   }
+  };
 }
+
+export default createContactHandler();

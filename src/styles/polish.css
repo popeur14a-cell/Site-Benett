@@ -868,10 +868,14 @@ img {
   }
 
   .parcours-expositions-toggle {
-    width: fit-content;
-    margin-right: 0;
-    padding-inline: 0;
+    width: min(100%, 320px);
+    min-height: 48px;
+    margin: 12px auto 0;
+    padding-inline: 14px;
     line-height: 1.45;
+    justify-content: center;
+    text-align: center;
+    border-radius: 16px;
   }
 }
 

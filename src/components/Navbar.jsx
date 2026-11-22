@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import useLanguage from "../context/useLanguage";
 import { getLocalizedPath } from "../utils/localizedPath";
 import { CloseIcon } from "./Icons";
+import useDialogAccessibility from "../hooks/useDialogAccessibility";
 
 export default function Navbar() {
   const location = useLocation();
   const [menuOuvert, setMenuOuvert] = useState(false);
+  const menuPanelRef = useRef(null);
+  const menuCloseRef = useRef(null);
   const { language, setLanguage } = useLanguage();
   const en = language === "en";
   const pagePath = location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
@@ -58,13 +61,7 @@ export default function Navbar() {
     setMenuOuvert(false);
   };
 
-  useEffect(() => {
-    document.body.style.overflow = menuOuvert ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOuvert]);
+  useDialogAccessibility(menuOuvert, menuPanelRef, menuCloseRef, fermerMenu);
 
   return (
     <>
@@ -140,6 +137,7 @@ export default function Navbar() {
       />
 
       <aside
+        ref={menuPanelRef}
         className={`menu-panel ${
           menuOuvert ? "menu-panel-open" : ""
         }`}
@@ -150,6 +148,7 @@ export default function Navbar() {
           <span>Menu</span>
 
           <button
+            ref={menuCloseRef}
             type="button"
             className="menu-close"
             onClick={fermerMenu}

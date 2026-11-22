@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Helmet } from "../components/Helmet";
 import { Link, useLocation, useParams } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumbs";
@@ -27,6 +27,7 @@ import FullscreenToggle from "../components/FullscreenToggle";
 import ResponsiveImage from "../components/ResponsiveImage";
 import { SHARED_ARTWORK_TRANSITION } from "../utils/viewTransitions";
 import { getLocalizedPath } from "../utils/localizedPath";
+import useDialogAccessibility from "../hooks/useDialogAccessibility";
 
 export default function ArtworkDetail() {
   const { collectionId, artworkSlug } = useParams();
@@ -55,23 +56,11 @@ export default function ArtworkDetail() {
   const [shareStatus, setShareStatus] = useState("");
   const closeButtonRef = useRef(null);
   const lightboxRef = useRef(null);
-
-  useEffect(() => {
-    if (!viewerMode) return undefined;
-    const handleKey = (event) => {
-      if (event.key === "Escape") {
-        setViewerMode(null);
-        setZoomPanel(null);
-      }
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKey);
-    window.requestAnimationFrame(() => closeButtonRef.current?.focus());
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKey);
-    };
-  }, [viewerMode]);
+  const closeViewer = () => {
+    setViewerMode(null);
+    setZoomPanel(null);
+  };
+  useDialogAccessibility(Boolean(viewerMode), lightboxRef, closeButtonRef, closeViewer);
 
   if (!artwork) {
     return (
@@ -233,6 +222,7 @@ export default function ArtworkDetail() {
                       ? "(max-width: 760px) 46vw, 28vw"
                       : "(max-width: 760px) 92vw, 56vw"}
                     alt={artwork.images?.length > 1 ? `${getArtworkAlt(artwork, en)}, ${getPanelName(index, en)}` : getArtworkAlt(artwork, en)}
+                    loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     decoding="async"
                   />
@@ -374,8 +364,8 @@ export default function ArtworkDetail() {
         )}
 
         {viewerMode && (
-          <div ref={lightboxRef} className="lightbox" role="dialog" aria-modal="true" aria-label={viewerMode === "interior" ? (en ? "Artwork in a room" : "Œuvre dans un intérieur") : (en ? "Artwork zoom" : "Zoom de l’œuvre")}>
-            <button ref={closeButtonRef} type="button" className="lightbox-close" onClick={() => { setViewerMode(null); setZoomPanel(null); }} aria-label={en ? "Close" : "Fermer"}><CloseIcon /></button>
+          <div ref={lightboxRef} className="lightbox" role="dialog" aria-modal="true" aria-label={viewerMode === "interior" ? (en ? "Artwork in a room" : "Œuvre dans un intérieur") : (en ? "Artwork zoom" : "Zoom de l’œuvre")} tabIndex={-1}>
+            <button ref={closeButtonRef} type="button" className="lightbox-close" onClick={closeViewer} aria-label={en ? "Close" : "Fermer"}><CloseIcon /></button>
             <FullscreenToggle targetRef={lightboxRef} language={language} />
             {viewerMode === "interior" ? (
               <InteriorViewer artwork={artwork} language={language} onBack={() => setViewerMode("zoom")} />

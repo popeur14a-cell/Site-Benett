@@ -17,6 +17,12 @@ Lire d'abord [AGENTS.md](./AGENTS.md), puis le [dossier du projet](./docs/DOSSIE
 npm.cmd run dev
 ```
 
+## Formulaire de contact
+
+La fonction serveur `api/contact.js` envoie les demandes avec Resend. Les noms des variables de configuration sont listés dans `.env.example`. `CONTACT_TO_EMAIL` reste le destinataire visible ; `CONTACT_BCC_EMAIL` reçoit facultativement une copie cachée des demandes du formulaire. La confirmation envoyée au visiteur et les réponses rédigées ensuite depuis la boîte principale ne sont pas copiées par ce réglage. Le choix « Autre sujet… » ouvre un champ obligatoire transmis dans le corps et l’objet de l’e-mail.
+
+Pour valider la fonction sans envoyer de courriel ni appeler Resend, exécute `npm run test:contact`. Le transport réseau est intercepté par les tests et les valeurs de configuration sont factices. `npm run dev` sert le site Vite, mais pas la fonction `/api/contact` ; ne teste jamais l’envoi en soumettant un formulaire relié à de vraies variables Resend.
+
 ## Contrôle qualité
 
 ```text
