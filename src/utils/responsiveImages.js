@@ -6,7 +6,7 @@ export function getResponsiveImage(path) {
   if (path.includes("/images/hero/benett-cover")) {
     return {
       src: "/images/hero/benett-cover-1280.webp",
-      srcSet: "/images/hero/benett-cover-640.webp 640w, /images/hero/benett-cover-960.webp 960w, /images/hero/benett-cover-1280.webp 1280w",
+      srcSet: "/images/hero/benett-cover-640.webp 640w, /images/hero/benett-cover-960.webp 960w, /images/hero/benett-cover-1280.webp 1280w, /images/hero/benett-cover-1920.webp 1920w",
     };
   }
 

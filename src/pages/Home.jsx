@@ -135,8 +135,8 @@ export default function Home() {
           content={homeDescription}
         />
         <meta property="og:image" content="https://www.benett-peintre.fr/images/hero/benett-cover-1920.webp" />
-        <meta property="og:image:width" content="2400" />
-        <meta property="og:image:height" content="1813" />
+        <meta property="og:image:width" content="1920" />
+        <meta property="og:image:height" content="1450" />
         <meta property="og:image:alt" content={en ? "Artwork by contemporary painter François Benett" : "Œuvre de François Benett, artiste peintre contemporain"} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
@@ -159,7 +159,7 @@ export default function Home() {
           >
             <img
               src="/images/hero/benett-cover-1280.webp"
-              srcSet="/images/hero/benett-cover-640.webp 640w, /images/hero/benett-cover-960.webp 960w, /images/hero/benett-cover-1280.webp 1280w"
+              srcSet="/images/hero/benett-cover-640.webp 640w, /images/hero/benett-cover-960.webp 960w, /images/hero/benett-cover-1280.webp 1280w, /images/hero/benett-cover-1920.webp 1920w"
               sizes="100vw"
               alt={en ? "Artwork by contemporary painter François Benett" : "Œuvre de François Benett, artiste peintre contemporain"}
               fetchPriority="high"
