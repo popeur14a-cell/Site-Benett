@@ -239,8 +239,8 @@ export default function Contact() {
 
             <p className="contact-privacy-note">
               {en
-                ? "The information entered is used only to reply to your request and is retained for no longer than 12 months. "
-                : "Les informations saisies servent uniquement à répondre à votre demande et sont conservées au maximum 12 mois. "}
+                ? "The information entered is used to reply to your request and is normally retained for up to 12 months after the last exchange, subject to legal and contractual obligations. "
+                : "Les informations saisies servent à répondre à votre demande et sont normalement conservées jusqu’à 12 mois après le dernier échange, sous réserve des obligations légales et contractuelles. "}
               <Link to={getLocalizedPath("/confidentialite", en)}>{en ? "Learn more about your rights." : "En savoir plus sur vos droits."}</Link>
             </p>
 
@@ -274,9 +274,8 @@ export default function Contact() {
 
         <section className="contact-grid" aria-label={en ? "François Benett contact details" : "Coordonnées de François Benett"}>
           {[
-            { label: en ? "Phone" : "Téléphone", href: "tel:+33681099836", text: "+33 6 81 09 98 36" },
-            { label: "E-mail", href: "mailto:benett.peintre@hotmail.fr", text: "benett.peintre@hotmail.fr" },
-            { label: "Instagram", href: "https://www.instagram.com/benett_gallery/", text: "@benett_gallery", external: true },
+            { label: "E-mail", href: "mailto:servicebenettgallery@gmail.com", text: "servicebenettgallery@gmail.com" },
+            { label: en ? "Telephone" : "Téléphone", href: "tel:+33757578067", text: "+33 7 57 57 80 67" },
             { label: "Singulart", href: "https://www.singulart.com/fr/artiste/fran%C3%A7ois-benett-31295?ref=ts", text: en ? "View on Singulart" : "Voir sur Singulart", external: true },
           ].map((item) => (
             <div className="contact-item" key={item.label}>

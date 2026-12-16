@@ -38,20 +38,9 @@ export default function Footer() {
           </Link>
 
           <div className="footer-contact-links">
-            <a href="tel:+33681099836">
-              +33 6 81 09 98 36
-            </a>
-
-            <a href="mailto:benett.peintre@hotmail.fr">
-              benett.peintre@hotmail.fr
-            </a>
-
-            <a
-              href="https://www.instagram.com/benett_gallery/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Instagram
+            <a href="tel:+33757578067">+33 7 57 57 80 67</a>
+            <a href="mailto:servicebenettgallery@gmail.com">
+              servicebenettgallery@gmail.com
             </a>
 
             <a
@@ -73,7 +62,6 @@ export default function Footer() {
         </p>
 
         <nav className="footer-legal-links" aria-label={en ? "Legal information" : "Informations légales"}>
-          <Link to={getLocalizedPath("/favoris", en)}>{en ? "Favorites" : "Favoris"}</Link>
           <Link to={getLocalizedPath("/mentions-legales", en)}>
             {en ? "Legal notice" : "Mentions légales"}
           </Link>

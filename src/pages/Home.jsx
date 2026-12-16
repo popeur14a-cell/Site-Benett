@@ -42,6 +42,8 @@ export default function Home() {
   const [index, setIndex] = useState(1);
   const [direction, setDirection] = useState("next");
   const [openedArtwork, setOpenedArtwork] = useState(null);
+  const [hoveredSide, setHoveredSide] = useState(null);
+  const [carouselPaused, setCarouselPaused] = useState(false);
   const [mobileCarousel, setMobileCarousel] = useState(() =>
     window.matchMedia("(max-width: 760px)").matches
   );
@@ -66,6 +68,16 @@ export default function Home() {
   const next = () => changeSlide((index + 1) % elements.length, "next");
   const previous = () =>
     changeSlide((index - 1 + elements.length) % elements.length, "previous");
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches || carouselPaused || openedArtwork) return undefined;
+    const timer = window.setInterval(() => {
+      setDirection("next");
+      setIndex((current) => (current + 1) % elements.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused, openedArtwork]);
 
   const visibleElements = mobileCarousel
     ? [elements[index]]
@@ -193,7 +205,21 @@ export default function Home() {
             </Link>
           </h2>
 
-          <div className="slider-container">
+          <div
+            className={`slider-container${hoveredSide ? ` is-hover-${hoveredSide}` : ""}`}
+            onPointerMove={(event) => {
+              if (event.pointerType !== "mouse") return;
+              const bounds = event.currentTarget.getBoundingClientRect();
+              setHoveredSide(event.clientX < bounds.left + bounds.width / 2 ? "left" : "right");
+            }}
+            onPointerLeave={() => setHoveredSide(null)}
+            onMouseEnter={() => setCarouselPaused(true)}
+            onMouseLeave={() => setCarouselPaused(false)}
+            onFocusCapture={() => setCarouselPaused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setCarouselPaused(false);
+            }}
+          >
             <button
               type="button"
               className="slider-arrow"

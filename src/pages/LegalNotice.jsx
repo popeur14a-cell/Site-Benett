@@ -26,7 +26,7 @@ export default function LegalNotice() {
         <header className="legal-header">
           <span>{en ? "Information" : "Informations"}</span>
           <h1>{en ? "Legal notice" : "Mentions légales"}</h1>
-          <p>{en ? "Last updated: 19 July 2026" : "Dernière mise à jour : 19 juillet 2026"}</p>
+          <p>{en ? "Last updated: 16 December 2026" : "Dernière mise à jour : 16 décembre 2026"}</p>
         </header>
 
         <div className="legal-content">
@@ -40,8 +40,8 @@ export default function LegalNotice() {
             <dl className="legal-details">
               <div><dt>{en ? "Publication director" : "Directeur de la publication"}</dt><dd><ArtistLink /></dd></div>
               <div><dt>{en ? "Postal address" : "Adresse postale"}</dt><dd>8 rue Alphonse Daudet, 44130 Blain, France</dd></div>
-              <div><dt>{en ? "Email" : "E-mail"}</dt><dd><a href="mailto:benett.peintre@hotmail.fr">benett.peintre@hotmail.fr</a></dd></div>
-              <div><dt>{en ? "Telephone" : "Téléphone"}</dt><dd><a href="tel:+33681099836">+33 6 81 09 98 36</a></dd></div>
+              <div><dt>{en ? "Telephone" : "Téléphone"}</dt><dd><a href="tel:+33757578067">+33 7 57 57 80 67</a></dd></div>
+              <div><dt>{en ? "Email" : "E-mail"}</dt><dd><a href="mailto:servicebenettgallery@gmail.com">servicebenettgallery@gmail.com</a></dd></div>
             </dl>
           </section>
 
@@ -52,7 +52,8 @@ export default function LegalNotice() {
               Vercel Inc.<br />
               440 N Barranca Ave #4133<br />
               Covina, CA 91723, United States<br />
-              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a><br />
+              <a href="mailto:privacy@vercel.com">privacy@vercel.com</a>
             </address>
           </section>
 

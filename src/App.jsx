@@ -63,7 +63,6 @@ export default function App() {
         image: `${SITE_URL}/images/portraits/portrait.jpg`,
         url: SITE_URL,
         sameAs: [
-          "https://www.instagram.com/benett_gallery/",
           "https://www.singulart.com/fr/artiste/fran%C3%A7ois-benett-31295?ref=ts",
         ],
         homeLocation: {

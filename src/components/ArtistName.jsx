@@ -24,3 +24,7 @@ export function ArtistLinkedText({ children }) {
     )
   );
 }
+
+export function ArtistText({ children }) {
+  return <>{children}</>;
+}

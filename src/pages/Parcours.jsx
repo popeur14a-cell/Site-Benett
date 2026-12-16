@@ -3,7 +3,7 @@ import { Helmet } from "../components/Helmet";
 import { Link } from "react-router-dom";
 import useLanguage from "../context/useLanguage";
 import { ArrowIcon } from "../components/Icons";
-import { ArtistLink, ArtistLinkedText } from "../components/ArtistName";
+import { ArtistLink, ArtistText } from "../components/ArtistName";
 import { getLocalizedPath } from "../utils/localizedPath";
 
 const SITE_URL = "https://www.benett-peintre.fr";
@@ -238,26 +238,26 @@ export default function Parcours() {
         <section className="parcours-introduction" aria-labelledby="presentation-artiste">
           <div className="parcours-text">
             <h2 id="presentation-artiste">{en ? "A painting of light, poetry and emotion" : "Une peinture de lumière, de poésie et d’émotion"}</h2>
-            <p><ArtistLinkedText>{en ? "François Benett lives and works in the Nantes region. A graduate of the École des Beaux-Arts, he has spent several decades developing a personal artistic world built around light, poetry and emotion." : "François Benett vit et travaille dans la région nantaise. Diplômé des Beaux-Arts, il développe depuis plusieurs décennies un univers artistique personnel, construit autour de la lumière, de la poésie et de l’émotion."}</ArtistLinkedText></p>
+            <p><ArtistText>{en ? "François Benett lives and works in the Nantes region. A graduate of the École des Beaux-Arts, he has spent several decades developing a personal artistic world built around light, poetry and emotion." : "François Benett vit et travaille dans la région nantaise. Diplômé des Beaux-Arts, il développe depuis plusieurs décennies un univers artistique personnel, construit autour de la lumière, de la poésie et de l’émotion."}</ArtistText></p>
             <p>{en ? "His work belongs to contemporary figurative painting, where figures, landscapes and scenes of everyday life become spaces of expression and sensitivity." : "Son œuvre s’inscrit dans une peinture figurative contemporaine où les personnages, les paysages et les scènes de vie deviennent des espaces d’expression et de sensibilité."}</p>
-            <p><ArtistLinkedText>{en ? "Through his paintings, François Benett invites viewers to travel between reality and imagination. His work reflects a constant exploration of colour, material and atmosphere." : "À travers ses tableaux, François Benett invite le spectateur à voyager entre réalité et imaginaire. Son travail est marqué par une recherche constante autour de la couleur, de la matière et des atmosphères."}</ArtistLinkedText></p>
+            <p><ArtistText>{en ? "Through his paintings, François Benett invites viewers to travel between reality and imagination. His work reflects a constant exploration of colour, material and atmosphere." : "À travers ses tableaux, François Benett invite le spectateur à voyager entre réalité et imaginaire. Son travail est marqué par une recherche constante autour de la couleur, de la matière et des atmosphères."}</ArtistText></p>
             <p>{en ? "Over the years, he has developed a distinctive style that makes his works recognisable even without seeing his signature." : "Au fil des années, il a construit un style qui lui est propre, permettant de reconnaître ses œuvres sans même voir sa signature."}</p>
-            <p><ArtistLinkedText>{en ? "François Benett has exhibited in numerous galleries and art fairs in France and has been guest of honour at several artistic events." : "François Benett a exposé dans de nombreuses galeries et salons en France. Il a également été invité d’honneur dans différents salons artistiques."}</ArtistLinkedText></p>
+            <p><ArtistText>{en ? "François Benett has exhibited in numerous galleries and art fairs in France and has been guest of honour at several artistic events." : "François Benett a exposé dans de nombreuses galeries et salons en France. Il a également été invité d’honneur dans différents salons artistiques."}</ArtistText></p>
           </div>
           <figure className="parcours-portrait parcours-portrait-main">
             <img src="/images/portraits/portrait.jpg" alt={en ? "Portrait of François Benett, contemporary painter" : "Portrait de François Benett, peintre contemporain"} fetchPriority="high" decoding="async" width="800" height="1000" />
-            <figcaption><ArtistLinkedText>{en ? "François Benett — Studio portrait" : "François Benett — Portrait d’atelier"}</ArtistLinkedText></figcaption>
+            <figcaption><ArtistText>{en ? "François Benett — Studio portrait" : "François Benett — Portrait d’atelier"}</ArtistText></figcaption>
           </figure>
         </section>
 
         <section className="parcours-section parcours-formation" aria-labelledby="formation-reconnaissance">
           <div>
             <h2 id="formation-reconnaissance">{en ? "Education and recognition" : "Formation et reconnaissance"}</h2>
-            <p><ArtistLinkedText>{en ? "A graduate of the École des Beaux-Arts, François Benett has held numerous solo exhibitions and been invited as guest of honour at art events. His work has been presented in French galleries and to collectors in France and abroad." : "Diplômé des Beaux-Arts, François Benett a présenté son travail dans de nombreuses expositions personnelles et a été invité d’honneur dans plusieurs salons artistiques. Ses œuvres ont également été présentées dans des galeries françaises et auprès de collectionneurs en France et à l’étranger."}</ArtistLinkedText></p>
+            <p><ArtistText>{en ? "A graduate of the École des Beaux-Arts, François Benett has held numerous solo exhibitions and been invited as guest of honour at art events. His work has been presented in French galleries and to collectors in France and abroad." : "Diplômé des Beaux-Arts, François Benett a présenté son travail dans de nombreuses expositions personnelles et a été invité d’honneur dans plusieurs salons artistiques. Ses œuvres ont également été présentées dans des galeries françaises et auprès de collectionneurs en France et à l’étranger."}</ArtistText></p>
           </div>
           <figure className="parcours-portrait parcours-portrait-studio">
             <img src="/images/portraits/portrait-2.jpg" alt={en ? "François Benett painting in his studio" : "François Benett dans son atelier"} loading="lazy" decoding="async" width="500" height="700" />
-            <figcaption><ArtistLinkedText>{en ? "François Benett — At work" : "François Benett — Au travail"}</ArtistLinkedText></figcaption>
+            <figcaption><ArtistText>{en ? "François Benett — At work" : "François Benett — Au travail"}</ArtistText></figcaption>
           </figure>
         </section>
 
@@ -272,9 +272,9 @@ export default function Parcours() {
               </h2>
             </div>
             <p>
-              <ArtistLinkedText>{en
+              <ArtistText>{en
                 ? "A selection of exhibitions, gallery presentations and invitations that have shaped François Benett’s career."
-                : "Une sélection d’expositions, de présentations en galerie et d’invitations qui jalonnent le parcours de François Benett."}</ArtistLinkedText>
+                : "Une sélection d’expositions, de présentations en galerie et d’invitations qui jalonnent le parcours de François Benett."}</ArtistText>
             </p>
           </header>
           <div className={`parcours-timeline${showAllExhibitions ? " is-expanded" : ""}`}>
@@ -314,7 +314,7 @@ export default function Parcours() {
         <section className="parcours-section parcours-two-columns" aria-label={en ? "Collections and bibliography" : "Collections et bibliographie"}>
           <div>
             <h2>{en ? "Private collections and museums" : "Collections particulières et musées"}</h2>
-            <p><ArtistLinkedText>{en ? "François Benett’s works are held in private collections in France, Germany, Belgium, Italy, the United States and Japan." : "Les œuvres de François Benett sont présentes dans des collections particulières en France, en Allemagne, en Belgique, en Italie, aux États-Unis et au Japon."}</ArtistLinkedText></p>
+            <p><ArtistText>{en ? "François Benett’s works are held in private collections in France, Germany, Belgium, Italy, the United States and Japan." : "Les œuvres de François Benett sont présentes dans des collections particulières en France, en Allemagne, en Belgique, en Italie, aux États-Unis et au Japon."}</ArtistText></p>
             <p>{en ? "His works have also been presented in public collections and museums:" : "Ses œuvres ont également été présentées dans plusieurs collections publiques et musées :"}</p>
             <ul className="parcours-list">
               <li>Musée de Tessé — Le Mans</li>
@@ -324,8 +324,11 @@ export default function Parcours() {
           </div>
           <div>
             <h2>{en ? "Bibliography" : "Bibliographie"}</h2>
+            <p>{en
+              ? "François Benett’s work has also been featured in publications including Le Maine Libre, Ouest-France and Arts Actualités Magazine."
+              : "Le travail de François Benett a également été présenté dans des publications comme Le Maine Libre, Ouest-France et Arts Actualités Magazine."}</p>
             <ul className="parcours-list">
-              {bibliographieActive.map((item) => <li key={item}><ArtistLinkedText>{item}</ArtistLinkedText></li>)}
+              {bibliographieActive.map((item) => <li key={item}><ArtistText>{item}</ArtistText></li>)}
             </ul>
           </div>
         </section>
@@ -333,19 +336,19 @@ export default function Parcours() {
         <section className="parcours-section parcours-regards" aria-labelledby="regards-oeuvre">
           <header>
             <span className="parcours-kicker">{en ? "Reviews and publications" : "Critiques et publications"}</span>
-            <h2 id="regards-oeuvre"><ArtistLinkedText>{en ? "Perspectives on François Benett’s work" : "Regards sur l’œuvre de François Benett"}</ArtistLinkedText></h2>
+            <h2 id="regards-oeuvre"><ArtistText>{en ? "Perspectives on François Benett’s work" : "Regards sur l’œuvre de François Benett"}</ArtistText></h2>
           </header>
           {critiques.map((regard) => (
             <article className="parcours-critique" key={regard.titre}>
-              <h3><ArtistLinkedText>{regard.titre}</ArtistLinkedText></h3>
-              {regard.paragraphes.map((paragraphe) => <p key={paragraphe}><ArtistLinkedText>{paragraphe}</ArtistLinkedText></p>)}
+              <h3><ArtistText>{regard.titre}</ArtistText></h3>
+              {regard.paragraphes.map((paragraphe) => <p key={paragraphe}><ArtistText>{paragraphe}</ArtistText></p>)}
               <footer>{regard.auteur}</footer>
             </article>
           ))}
         </section>
 
         <section className="parcours-collections-cta">
-          <p><ArtistLinkedText>{en ? "Continue through the worlds and works of François Benett." : "Poursuivez la découverte des univers et des œuvres de François Benett."}</ArtistLinkedText></p>
+          <p><ArtistText>{en ? "Continue through the worlds and works of François Benett." : "Poursuivez la découverte des univers et des œuvres de François Benett."}</ArtistText></p>
           <Link to={getLocalizedPath("/collections", en)}>
             {en ? "Explore the collections" : "Découvrir les collections"}
             <ArrowIcon />

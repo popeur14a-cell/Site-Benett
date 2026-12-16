@@ -230,7 +230,6 @@ const siteData = {
       url: `${SITE_URL}/parcours`,
       jobTitle: "Artiste peintre contemporain",
       sameAs: [
-        "https://www.instagram.com/benett_gallery/",
         "https://www.singulart.com/fr/artiste/fran%C3%A7ois-benett-31295",
       ],
     },

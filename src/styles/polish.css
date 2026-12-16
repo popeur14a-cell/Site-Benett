@@ -670,6 +670,11 @@ img {
   transform: translate(6px, -50%);
 }
 
+.slider-container.is-hover-left .slider-arrow:first-child,
+.slider-container.is-hover-right .slider-arrow:last-child {
+  opacity: 1;
+}
+
 .oeuvres-section .slider-container {
   width: 100%;
   max-width: 1000px;

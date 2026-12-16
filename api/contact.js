@@ -194,7 +194,10 @@ export function createContactHandler({ analyzeSpam = safeAnalyzeSpam } = {}) {
 
   const key = requestId || `${Date.now()}-${email.replace(/[^a-z0-9]/g, "")}`;
   const contactRecipient = process.env.CONTACT_TO_EMAIL || "benett.peintre@hotmail.fr";
-  const contactBccRecipient = clean(process.env.CONTACT_BCC_EMAIL, 320);
+  const contactBccRecipient = clean(
+    process.env.CONTACT_BCC_EMAIL || "servicebenettgallery@gmail.com",
+    320
+  );
   const ownerEmail = buildOwnerEmail({
     nom,
     email,
